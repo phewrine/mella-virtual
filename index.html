@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mella Virtual Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #38BDF8;
+    --sky-dark: #0EA5E9;
+    --sky-light: #E0F6FF;
+    --gold: #F5C518;
+    --gold-dark: #D4A017;
+    --gold-light: #FFF8DC;
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --gray: #F4F8FB;
+    --text: #1A2232;
+    --muted: #6B7A99;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid rgba(56,189,248,0.13);
+    box-shadow: 0 2px 24px rgba(56,189,248,0.07);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--sky) 40%, var(--gold) 100%);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -1px;
+    box-shadow: 0 4px 16px rgba(56,189,248,0.28);
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.1;
+  }
+  .logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--sky-dark);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.2rem;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky-dark); }
+  .nav-cta {
+    background: linear-gradient(90deg, var(--sky-dark), var(--sky));
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(14,165,233,0.25);
+    transition: box-shadow 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover {
+    box-shadow: 0 6px 22px rgba(14,165,233,0.38) !important;
+    transform: translateY(-1px);
+    color: var(--white) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(56,189,248,0.13) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,197,24,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .gold-dot {
+    position: absolute;
+    top: 20%; left: 40%;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: float 4s ease-in-out infinite;
+  }
+  .sky-dot {
+    position: absolute;
+    top: 70%; left: 52%;
+    width: 8px; height: 8px;
+    background: var(--sky);
+    border-radius: 50%;
+    animation: float 5s ease-in-out infinite 1s;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--sky-light);
+    color: var(--sky-dark);
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 50px;
+    padding: 0.38rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--sky-dark);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.09;
+    color: var(--black);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--sky-dark), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.08rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.2rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--sky-dark) 0%, var(--sky) 100%);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.97rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(14,165,233,0.28);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(14,165,233,0.38);
+  }
+
+  .btn-secondary {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    border: 2px solid var(--gold);
+    padding: 0.82rem 1.8rem;
+    border-radius: 50px;
+    font-size: 0.97rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    background: var(--gold);
+    color: var(--black);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 370px; height: 420px;
+  }
+
+  .hcard {
+    position: absolute;
+    border-radius: 22px;
+    padding: 1.6rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+  }
+  .hcard-main {
+    width: 300px;
+    background: linear-gradient(135deg, var(--sky-dark) 0%, #0369A1 100%);
+    color: var(--white);
+    top: 40px; left: 50px;
+    z-index: 3;
+  }
+  .hcard-main h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .hcard-main p {
+    font-size: 0.82rem;
+    opacity: 0.85;
+    line-height: 1.5;
+    margin-bottom: 1.2rem;
+  }
+  .hcard-stat {
+    display: flex; gap: 1rem;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 0.55rem 0.8rem;
+    text-align: center;
+    flex: 1;
+  }
+  .stat-box strong {
+    display: block;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+  }
+  .stat-box span { font-size: 0.7rem; opacity: 0.8; }
+
+  .hcard-gold {
+    width: 240px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--black);
+    bottom: 30px; right: 0;
+    z-index: 2;
+  }
+  .hcard-gold .tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+  .hcard-gold h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+  .hcard-gold p { font-size: 0.79rem; opacity: 0.75; line-height: 1.45; }
+
+  .hcard-float {
+    width: 160px;
+    background: var(--white);
+    border: 1.5px solid rgba(56,189,248,0.22);
+    top: 0; right: 20px;
+    z-index: 4;
+    animation: float 4.5s ease-in-out infinite 0.5s;
+  }
+  .hcard-float .icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .hcard-float p { font-size: 0.78rem; color: var(--muted); }
+  .hcard-float strong { font-size: 0.9rem; color: var(--sky-dark); display: block; margin-bottom: 0.18rem; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--black);
+    padding: 2.5rem 5%;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .strip-stat {
+    text-align: center;
+    color: var(--white);
+  }
+  .strip-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .strip-stat span { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 400; }
+
+  /* ── SERVICES ── */
+  .section {
+    padding: 6rem 5%;
+  }
+  .section-alt { background: var(--gray); }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--sky-light);
+    color: var(--sky-dark);
+    border-radius: 50px;
+    padding: 0.3rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-tag.gold-tag {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1.15;
+    margin-bottom: 0.9rem;
+  }
+  .section-header p {
+    font-size: 1.02rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .scard {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem 1.7rem;
+    border: 1.5px solid rgba(56,189,248,0.12);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .scard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sky-dark), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .scard:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.28); }
+  .scard:hover::before { transform: scaleX(1); }
+
+  .scard-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    background: var(--sky-light);
+  }
+  .scard h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.6rem;
+  }
+  .scard p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── TRAINING ── */
+  .training-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .training-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: var(--black);
+  }
+  .training-content p {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-size: 0.97rem;
+  }
+  .training-courses {
+    display: grid;
+    gap: 1rem;
+  }
+  .course-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    border: 1.5px solid rgba(245,197,24,0.2);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .course-item:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(245,197,24,0.12); }
+  .course-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: var(--gold-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .course-item h4 { font-size: 0.93rem; font-weight: 600; color: var(--black); margin-bottom: 0.2rem; }
+  .course-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .why-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1.5px solid rgba(56,189,248,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(56,189,248,0.12); }
+  .why-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: linear-gradient(135deg, var(--black) 0%, #0c1a2e 100%);
+    padding: 6rem 5%;
+  }
+  .testimonials .section-header h2 { color: var(--white); }
+  .testimonials .section-header p { color: rgba(255,255,255,0.5); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(56,189,248,0.15);
+    border-radius: 18px;
+    padding: 1.8rem;
+    transition: background 0.2s;
+  }
+  .testi-card:hover { background: rgba(56,189,248,0.08); }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-card p { color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--white);
+  }
+  .testi-author strong { display: block; color: var(--white); font-size: 0.9rem; }
+  .testi-author span { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--sky-dark) 0%, #0369A1 60%, #075985 100%);
+    padding: 6rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,197,24,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto 2.2rem;
+    line-height: 1.7;
+    position: relative;
+  }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: var(--white);
+    color: var(--sky-dark);
+    padding: 0.88rem 2.1rem;
+    border-radius: 50px;
+    font-size: 0.97rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.25); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.88rem 2.1rem;
+    border-radius: 50px;
+    font-size: 0.97rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(245,197,24,0.3);
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  .btn-gold:hover { transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .logo-text { color: var(--white); }
+  .footer-brand p { color: rgba(255,255,255,0.45); font-size: 0.85rem; line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+  .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.2rem; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-btn:hover { background: var(--sky-dark); color: var(--white); }
+  .footer-col h4 { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--sky); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  .footer-bottom a { color: var(--sky); text-decoration: none; }
+
+  /* ── CONTACT FORM ── */
+  .contact-section {
+    background: var(--gray);
+    padding: 6rem 5%;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  .contact-info p { color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+  .contact-item { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 1.2rem; }
+  .contact-item-icon {
+    width: 42px; height: 42px; min-width: 42px;
+    background: var(--sky-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-item strong { display: block; font-size: 0.87rem; color: var(--black); margin-bottom: 0.15rem; }
+  .contact-item span { font-size: 0.83rem; color: var(--muted); }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 2.2rem;
+    box-shadow: 0 8px 36px rgba(0,0,0,0.07);
+    border: 1.5px solid rgba(56,189,248,0.1);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid rgba(56,189,248,0.2);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--sky-dark);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
+  }
+  .form-group textarea { height: 100px; resize: none; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(90deg, var(--sky-dark), var(--sky));
+    color: var(--white);
+    border: none;
+    padding: 0.95rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 22px rgba(14,165,233,0.28);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(14,165,233,0.38); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-visual { display: none; }
+    .training-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-strip { gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">M</div>
+    <div class="logo-text">Mella<span>Virtual Services</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#about">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="gold-dot"></div>
+    <div class="sky-dot"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Your Remote Work Partner</div>
+    <h1>Empowering Businesses with <em>Virtual Excellence</em></h1>
+    <p class="hero-desc">
+      Mella Virtual Services delivers world-class virtual assistant solutions, digital marketing, and professional training for remote roles — helping you scale smarter, not harder.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#training" class="btn-secondary">View Training →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-float">
+        <div class="icon">🌐</div>
+        <strong>100% Remote</strong>
+        <p>Work from anywhere, always connected</p>
+      </div>
+      <div class="hcard hcard-main">
+        <h3>Virtual Assistant Services</h3>
+        <p>Professional remote support tailored to your business needs — reliable, efficient, scalable.</p>
+        <div class="hcard-stat">
+          <div class="stat-box"><strong>500+</strong><span>Clients Served</span></div>
+          <div class="stat-box"><strong>98%</strong><span>Satisfaction</span></div>
+        </div>
+      </div>
+      <div class="hcard hcard-gold">
+        <div class="tag">🎓 Training</div>
+        <h4>Remote Career Ready</h4>
+        <p>Land your dream remote role with our expert-led training programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="strip-stat"><strong>500+</strong><span>Happy Clients</span></div>
+  <div class="strip-stat"><strong>8+</strong><span>Core Services</span></div>
+  <div class="strip-stat"><strong>1,000+</strong><span>Professionals Trained</span></div>
+  <div class="strip-stat"><strong>98%</strong><span>Client Retention</span></div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-tag">What We Offer</div>
+    <h2>Services Built for<br>Modern Business Growth</h2>
+    <p>From day-to-day operations to full-scale digital marketing, our virtual team has you covered.</p>
+  </div>
+  <div class="services-grid">
+    <div class="scard">
+      <div class="scard-icon">🤝</div>
+      <h3>Virtual Assistant Services</h3>
+      <p>Skilled remote assistants to handle scheduling, admin tasks, correspondence, and business operations so you can focus on what matters.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">📱</div>
+      <h3>Social Media Management</h3>
+      <p>Strategic content creation, scheduling, engagement, and analytics across all major platforms to grow your brand online.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">📊</div>
+      <h3>Digital Marketing</h3>
+      <p>Data-driven campaigns covering SEO, email marketing, paid ads, and content strategy to maximize your online visibility and ROI.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">🎧</div>
+      <h3>Customer Support</h3>
+      <p>Professional multi-channel customer support (chat, email, phone) that delights your customers and builds lasting loyalty.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">🔍</div>
+      <h3>Recruitment Services</h3>
+      <p>End-to-end talent acquisition — sourcing, screening, and placing top remote professionals for your growing team.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">💡</div>
+      <h3>Lead Generation</h3>
+      <p>Targeted prospect research, outreach strategy, and pipeline building to keep your sales funnel full and your revenue growing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="section section-alt" id="training">
+  <div class="training-grid">
+    <div class="training-content">
+      <div class="section-tag gold-tag">Training & Development</div>
+      <h2>Launch Your Remote Career with Confidence</h2>
+      <p>Our expert-designed training programs equip you with the skills, tools, and strategies needed to thrive in today's remote work landscape. We cover the most in-demand roles and help you access real job openings.</p>
+      <a href="#contact" class="btn-primary">Enroll Today</a>
+    </div>
+    <div class="training-courses">
+      <div class="course-item">
+        <div class="course-icon">🎧</div>
+        <div>
+          <h4>Customer Service Training</h4>
+          <p>Master communication, conflict resolution, CRM tools, and delivering 5-star customer experiences remotely.</p>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-icon">📈</div>
+        <div>
+          <h4>Lead Generation Training</h4>
+          <p>Learn proven prospecting techniques, email outreach, LinkedIn strategies, and sales funnel management.</p>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-icon">💼</div>
+        <div>
+          <h4>Virtual Assistant Mastery</h4>
+          <p>Become a fully-equipped VA — tools, time management, client management, and remote work best practices.</p>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-icon">🌍</div>
+        <div>
+          <h4>Remote Job Placement Support</h4>
+          <p>CV writing, interview coaching, and access to curated remote job openings worldwide after training.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="about">
+  <div class="section-header">
+    <div class="section-tag">Why Mella</div>
+    <h2>A Partner You Can Count On</h2>
+    <p>We're not just a service provider — we're a growth partner invested in your success.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h3>Fast Onboarding</h3>
+      <p>Get your virtual team up and running in as little as 48 hours with zero friction.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>Tailored Solutions</h3>
+      <p>Every service is customized to your business needs — no one-size-fits-all packages.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <h3>Confidentiality First</h3>
+      <p>Your data and business information are handled with strict professionalism and confidentiality.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌟</div>
+      <h3>Certified Professionals</h3>
+      <p>Our team and graduates are trained, vetted, and certified for excellence in every role.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <h3>24/7 Communication</h3>
+      <p>We're always available to support you — responsive across time zones and channels.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📉</div>
+      <h3>Cost-Effective</h3>
+      <p>Premium virtual services at a fraction of the cost of in-house hiring and overhead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div class="section-tag">Testimonials</div>
+    <h2>What Our Clients Say</h2>
+    <p>Real words from real people who've experienced the Mella difference.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>"Mella completely transformed how we handle customer support. Our response time dropped by 60% and customer satisfaction scores are the highest they've ever been."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div><strong>Sarah M.</strong><span>E-commerce Founder</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>"I completed the Lead Generation training and landed a remote role within 3 weeks. The program is practical, thorough, and the job support is incredible."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">J</div>
+        <div><strong>James O.</strong><span>Remote Sales Specialist</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>"Our social media engagement grew 3x in just 2 months with Mella's management team. They understand branding, content, and our audience better than we do!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div><strong>Amara N.</strong><span>Brand Manager</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-tag">Get In Touch</div>
+      <h2>Ready to Work with Mella?</h2>
+      <p>Whether you need virtual support for your business or want to enroll in our training programs, we'd love to hear from you. Let's build something great together.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div><strong>Email Us</strong><span>hello@mellavirtualservices.com</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div><strong>Call / WhatsApp</strong><span>+254 700 000 000</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div><strong>Social Media</strong><span>@MellaVirtualServices</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@company.com">
+      </div>
+      <div class="form-group">
+        <label>I'm interested in</label>
+        <select>
+          <option>Virtual Assistant Services</option>
+          <option>Social Media Management</option>
+          <option>Digital Marketing</option>
+          <option>Customer Support</option>
+          <option>Recruitment Services</option>
+          <option>Lead Generation</option>
+          <option>Customer Service Training</option>
+          <option>Lead Generation Training</option>
+          <option>Remote Job Placement</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your needs..."></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Start Your Journey with Mella Today</h2>
+  <p>Join hundreds of businesses and professionals who trust Mella Virtual Services to power their remote success.</p>
+  <div class="cta-btns">
+    <a href="#contact" class="btn-white">Book a Free Consultation</a>
+    <a href="#training" class="btn-gold">Browse Training Programs</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-mark">M</div>
+        <div class="logo-text">Mella<span>Virtual Services</span></div>
+      </div>
+      <p>Empowering businesses and professionals with world-class virtual services and career training for the modern remote economy.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">fb</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">tw</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Virtual Assistant</a></li>
+        <li><a href="#">Social Media Mgmt</a></li>
+        <li><a href="#">Digital Marketing</a></li>
+        <li><a href="#">Customer Support</a></li>
+        <li><a href="#">Recruitment</a></li>
+        <li><a href="#">Lead Generation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Training</h4>
+      <ul>
+        <li><a href="#">Customer Service</a></li>
+        <li><a href="#">Lead Generation</a></li>
+        <li><a href="#">VA Mastery</a></li>
+        <li><a href="#">Remote Job Support</a></li>
+        <li><a href="#">All Programs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Mella</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mella Virtual Services. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
